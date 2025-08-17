@@ -1,38 +1,153 @@
-.App {
-  text-align: center;
+/* Pixel Genesis App Styles */
+
+/* Loading animations */
+@keyframes loadingBar {
+  0% { width: 0%; }
+  100% { width: 100%; }
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+.loading-complete {
+  animation: loadingBar 2s ease-out forwards;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
+/* Creature animations */
+@keyframes creatureMove {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(1px, 0); }
+  50% { transform: translate(0, 1px); }
+  75% { transform: translate(-1px, 0); }
+  100% { transform: translate(0, 0); }
+}
+
+.creature-moving {
+  animation: creatureMove 0.5s ease-in-out infinite;
+}
+
+/* Evolution effect */
+@keyframes evolutionGlow {
+  0% { 
+    box-shadow: 0 0 5px rgba(0, 255, 136, 0.5);
+    transform: scale(1);
+  }
+  50% { 
+    box-shadow: 0 0 20px rgba(0, 255, 136, 1);
+    transform: scale(1.1);
+  }
+  100% { 
+    box-shadow: 0 0 5px rgba(0, 255, 136, 0.5);
+    transform: scale(1);
   }
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+.evolution-effect {
+  animation: evolutionGlow 1s ease-in-out 3 times;
 }
 
-.App-link {
-  color: #61dafb;
+/* Pulsing stats */
+@keyframes statPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+.stat-changing {
+  animation: statPulse 0.5s ease-in-out 2;
+}
+
+/* Tool selection */
+.tool-selected {
+  background: linear-gradient(135deg, #00d4ff, #00ff88);
+  color: #000;
+  box-shadow: 0 0 15px rgba(0, 212, 255, 0.5);
+}
+
+/* Environment tiles */
+.env-tile {
+  transition: all 0.2s ease;
+}
+
+.env-tile:hover {
+  transform: scale(1.05);
+  filter: brightness(1.2);
+}
+
+/* Game canvas */
+.game-canvas {
+  image-rendering: pixelated;
+  image-rendering: -moz-crisp-edges;
+  image-rendering: crisp-edges;
+  cursor: crosshair;
+}
+
+.game-canvas:active {
+  cursor: pointer;
+}
+
+/* UI panels */
+.stats-panel {
+  background: linear-gradient(135deg, 
+    rgba(26, 26, 46, 0.9) 0%, 
+    rgba(15, 20, 25, 0.9) 100%);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Scrollbar styling */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 8px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(0, 212, 255, 0.5);
+  border-radius: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 212, 255, 0.7);
+}
+
+/* Responsive design */
+@media (max-width: 1024px) {
+  .w-80 {
+    width: 16rem;
   }
-  to {
-    transform: rotate(360deg);
+}
+
+@media (max-width: 768px) {
+  .flex {
+    flex-direction: column;
+  }
+  
+  .w-80 {
+    width: 100%;
+    height: 40vh;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .bg-game-bg {
+    background-color: #000;
+  }
+  
+  .text-white {
+    color: #fff;
+  }
+  
+  .border-gray-600 {
+    border-color: #fff;
   }
 }
